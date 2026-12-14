@@ -1,0 +1,60 @@
+{
+  "workflow": "ntop_mesh_review",
+  "created": "2026-12-01T10:19:20",
+  "stages": {
+    "intake": {
+      "status": "done",
+      "seconds": 0.0,
+      "outputs": {
+        "template": "D:\\auto-sim\\selftest\\smoke\\input\\geom.ntop",
+        "template_sha256": "310db3ecf4de01685978c778f28ec9896498d2906f25b8ca2c77ff370d17306e",
+        "mesh": {
+          "size_mm": 2.0,
+          "min_mm": 0.4,
+          "tolerance_mm": 2.0,
+          "min_edge_mm": 0.4,
+          "growth": 1.2,
+          "remesh_edge_mm": 2.0,
+          "remesh_growth": 1.2,
+          "volume_edge_mm": 2.0,
+          "volume_growth": 1.2
+        }
+      },
+      "notes": [
+        "cell section is ignored: the unit cell is defined inside the input notebook; remove cell: from the params table",
+        "mesh.min_mm > 0.15*size_mm: growth may be capped"
+      ]
+    },
+    "build": {
+      "status": "done",
+      "seconds": 23.0,
+      "outputs": {
+        "notebook": "D:\\auto-sim\\selftest\\smoke\\02_ntop\\geom.ntop",
+        "sha256": "5a728c57dc51211d456d75c3d0e89db9ac4b0c806c618527c35646613b956293",
+        "nodes": 136,
+        "bytes": 92068,
+        "spliced": true,
+        "exports": [
+          {
+            "export_node": 356,
+            "path_literal": 984,
+            "name": "geom-fluidmesh.msh",
+            "role": "fluid",
+            "fe_mesh": 291,
+            "path": "D:\\auto-sim\\selftest\\smoke\\03_mesh\\geom-fluidmesh.msh"
+          },
+          {
+            "export_node": 397,
+            "path_literal": 983,
+            "name": "geom-solidmesh.msh",
+            "role": "solid",
+            "fe_mesh": 292,
+            "path": "D:\\auto-sim\\selftest\\smoke\\03_mesh\\geom-solidmesh.msh"
+          }
+        ]
+      },
+      "notes": []
+    }
+  },
+  "updated": "2026-12-01T10:19:43"
+}

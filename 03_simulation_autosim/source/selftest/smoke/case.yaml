@@ -1,0 +1,57 @@
+# self-test case (coarse parameters, ~6 s end to end)
+# One case = one folder.  Sub folders are the pipeline stages (ASCII on purpose):
+#   01_params 02_ntop 03_mesh 04_review 05_fluent 06_result
+case_id: smoke
+
+input:
+  # bodies-only notebook (implicit bodies; geometry lives in the notebook).
+  # Relative paths resolve against this case folder.
+  template: input/geom.ntop
+  # downstream mesh + export chain grafted into the geometry notebook
+  chain_template: ../../templates/mesh_chain.ntop
+
+cell:
+  type: Gyroid
+  permutation: 3
+  size_mm: [1.2, 1.2, 1.2]
+  offset_mm: 0.0
+
+mesh:
+  tolerance_mm: 2.0
+  min_mm: 0.4
+  min_edge_mm: 0.4
+  size_mm: 2.0
+  growth: 1.2
+  remesh_edge_mm: 2.0
+  remesh_growth: 1.2
+  volume_edge_mm: 2.0
+  volume_growth: 1.2
+
+export:
+  # auto = write the meshes into this case (03_mesh); an absolute path also works
+  dir: auto
+  output_node: 356
+  output_nodes: [356, 397]
+  bodies:
+    fluid: Flow-domain
+    solid: Cold-Plate
+  # false here: the smoke mesh is too coarse (2 mm) for the boundary boxes
+  inject_boundaries: false
+  # self-test has no operator: fall back to the automatic bare-zone export so
+  # `run.py --case selftest\smoke --approve geom --from review_geom` can finish
+  manual_export: false
+
+ui:
+  dir_labels: en          # en | zh (folder names)
+  mode: console            # dialog | console | auto
+  progress_window: false
+  open_ntop: false
+  topmost: true
+  operator_name: operator
+  stale_after_h: 72
+
+run:
+  timeout_s: 14400
+
+
+

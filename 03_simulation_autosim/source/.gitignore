@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# AutoSim runtime data
+cases/*
+!cases/.gitkeep
+app/agent_config.json
+
+# packaging build outputs
+build/
+dist/
+*.spec.bak
+
+# local scratch
+*.log
+*.trn

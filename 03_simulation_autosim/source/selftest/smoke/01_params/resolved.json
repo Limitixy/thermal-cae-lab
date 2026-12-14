@@ -1,0 +1,48 @@
+{
+  "case_id": "smoke",
+  "input": {
+    "template": "input/geom.ntop",
+    "chain_template": "../../templates/mesh_chain.ntop"
+  },
+  "mesh": {
+    "size_mm": 2.0,
+    "min_mm": 0.4,
+    "tolerance_mm": 2.0,
+    "min_edge_mm": 0.4,
+    "growth": 1.2,
+    "remesh_edge_mm": 2.0,
+    "remesh_growth": 1.2,
+    "volume_edge_mm": 2.0,
+    "volume_growth": 1.2
+  },
+  "export": {
+    "dir": "auto",
+    "output_node": 356,
+    "output_nodes": [
+      356,
+      397
+    ],
+    "bodies": {
+      "fluid": "Flow-domain",
+      "solid": "Cold-Plate"
+    },
+    "inject_boundaries": false,
+    "manual_export": false
+  },
+  "ui": {
+    "dir_labels": "en",
+    "mode": "console",
+    "progress_window": false,
+    "open_ntop": false,
+    "topmost": true,
+    "operator_name": "operator",
+    "stale_after_h": 72
+  },
+  "run": {
+    "timeout_s": 14400
+  },
+  "_warnings": [
+    "cell section is ignored: the unit cell is defined inside the input notebook; remove cell: from the params table",
+    "mesh.min_mm > 0.15*size_mm: growth may be capped"
+  ]
+}

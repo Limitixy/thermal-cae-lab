@@ -1,0 +1,70 @@
+name: ntop_mesh_review
+version: 1.0
+description: notebook -> splice mesh/export chain -> nTop run -> screen -> human review -> grouped mesh export -> Fluent append/polyhedra/setup -> GUI solve
+# The nTop half of the pipeline.  One case = one folder under cases/ (ASCII names):
+#   python run.py --case v1
+#   python run.py --case v1 --from review_geom      # reopen the gate, no re-mesh
+
+stages:
+  - id: intake
+    uses: stages.intake
+    produces: [00_input/resolved.json]
+
+  - id: build
+    uses: stages.build
+    needs: [intake]
+    produces: ["10_ntop/<输入名>.ntop", "10_ntop/build.json"]
+
+  - id: ntop_run
+    uses: stages.ntop_run
+    needs: [build]
+    with:
+      threads: 8
+      # one ntopcl evaluation walks every export branch wired into the root group;
+      # the remaining output nodes are only used if a mesh is still missing.
+      output_nodes: [356, 397]
+    produces: ["10_ntop/<输入名>_out356.ntop", "10_ntop/ntop_356.log"]
+
+  - id: screen
+    uses: stages.screen
+    needs: [ntop_run]
+    produces: [20_mesh/mesh_report.json]
+
+  - id: review_geom
+    uses: stages.review_geom
+    needs: [screen]
+    produces: [30_review/approval_geom.json]
+
+  # After the operator approves (and may have adjusted inlet/outlet*/fluid-wall,
+  # heat/solid-wall in the nTop GUI) the boundary lists are merged into the export
+  # blocks: fluid = inlet + outlets + fluid-wall, solid = heat + solid-wall.
+  - id: export_bv
+    uses: stages.export_bv
+    needs: [review_geom]
+    with:
+      threads: 8
+    produces: [10_ntop/export_bv.json]
+
+  # ---- Fluent half -------------------------------------------------------
+  # Starts automatically once the human review approved and the grouped mesh
+  # export finished (export_bv).  03_mesh/*.msh -> native HDF5 -> append
+  # (fluid+solid) -> polyhedra -> models/BCs/reports -> case.cas.h5 -> GUI
+  # solve with the report curves.
+  #
+  # Fluent's -tN comes from the case/params table (`fluent.threads`).  Do not
+  # add with.threads to these three stages: a workflow value would silently
+  # override the parameter table.
+  - id: fluent_mesh
+    uses: stages.fluent_mesh
+    needs: [export_bv]
+    produces: [05_fluent/fluent_mesh.json]
+
+  - id: fluent_setup
+    uses: stages.fluent_setup
+    needs: [fluent_mesh]
+    produces: [05_fluent/case.cas.h5]
+
+  - id: fluent_run
+    uses: stages.fluent_run
+    needs: [fluent_setup]
+    produces: [60_result/solve.json]

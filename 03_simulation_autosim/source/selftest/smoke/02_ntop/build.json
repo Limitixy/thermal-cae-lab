@@ -1,0 +1,233 @@
+{
+  "target": "D:\\auto-sim\\selftest\\smoke\\input\\geom.ntop",
+  "donor": "D:\\auto-sim\\templates\\mesh_chain.ntop",
+  "imported_nodes": [
+    984,
+    255,
+    256,
+    250,
+    251,
+    252,
+    253,
+    955,
+    956,
+    950,
+    951,
+    952,
+    953,
+    954,
+    957,
+    279,
+    283,
+    278,
+    285,
+    288,
+    287,
+    291,
+    355,
+    357,
+    356,
+    983,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    280,
+    284,
+    282,
+    286,
+    289,
+    290,
+    292,
+    395,
+    396,
+    397
+  ],
+  "added_literals": [
+    984,
+    255,
+    256,
+    250,
+    251,
+    955,
+    956,
+    950,
+    951,
+    952,
+    953,
+    279,
+    283,
+    288,
+    355,
+    983,
+    257,
+    258,
+    259,
+    260,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    280,
+    284,
+    289,
+    395
+  ],
+  "added_root": [
+    253,
+    262,
+    957,
+    965,
+    285,
+    286,
+    291,
+    292,
+    356,
+    397
+  ],
+  "cleared_boundary_lists": [
+    357,
+    396
+  ],
+  "literal_conflicts": [],
+  "literal_remaps": {},
+  "bindings": [
+    {
+      "export_node": 356,
+      "role": "fluid",
+      "file": "fluid.msh",
+      "explicit": true,
+      "donor_implicit": 252,
+      "donor_body": "Flow-domain",
+      "target_body": "Flow-domain",
+      "target_node": 247,
+      "rebound": true
+    },
+    {
+      "export_node": 397,
+      "role": "solid",
+      "file": "solid.msh",
+      "explicit": true,
+      "donor_implicit": 261,
+      "donor_body": "Cold-Plate",
+      "target_body": "Cold-Plate",
+      "target_node": 238,
+      "rebound": true
+    }
+  ],
+  "eval_nodes": 66,
+  "nodes": 136,
+  "mesh_params": {
+    "fluid": {
+      "touched": [
+        255,
+        256,
+        279,
+        283,
+        355,
+        951,
+        953,
+        955
+      ],
+      "values": {
+        "tolerance_mm": 2.0,
+        "min_mm": 0.4,
+        "remesh_edge_mm": 2.0,
+        "remesh_growth": 1.2,
+        "volume_edge_mm": 2.0,
+        "volume_growth": 1.2
+      },
+      "chains": {
+        "implicit_mesh": 2,
+        "remesh": 2,
+        "volume": 2,
+        "fe": 2,
+        "export": 2
+      },
+      "branch_nodes": [
+        252,
+        253,
+        278,
+        285,
+        287,
+        291,
+        356,
+        954,
+        957
+      ]
+    },
+    "solid": {
+      "touched": [
+        257,
+        258,
+        280,
+        284,
+        395,
+        958,
+        961,
+        963
+      ],
+      "values": {
+        "tolerance_mm": 2.0,
+        "min_mm": 0.4,
+        "remesh_edge_mm": 2.0,
+        "remesh_growth": 1.2,
+        "volume_edge_mm": 2.0,
+        "volume_growth": 1.2
+      },
+      "chains": {
+        "implicit_mesh": 2,
+        "remesh": 2,
+        "volume": 2,
+        "fe": 2,
+        "export": 2
+      },
+      "branch_nodes": [
+        261,
+        262,
+        282,
+        286,
+        290,
+        292,
+        397,
+        964,
+        965
+      ]
+    }
+  },
+  "exports": [
+    {
+      "export_node": 356,
+      "path_literal": 984,
+      "name": "geom-fluidmesh.msh",
+      "role": "fluid",
+      "fe_mesh": 291,
+      "path": "D:\\auto-sim\\selftest\\smoke\\03_mesh\\geom-fluidmesh.msh"
+    },
+    {
+      "export_node": 397,
+      "path_literal": 983,
+      "name": "geom-solidmesh.msh",
+      "role": "solid",
+      "fe_mesh": 292,
+      "path": "D:\\auto-sim\\selftest\\smoke\\03_mesh\\geom-solidmesh.msh"
+    }
+  ],
+  "bytes": 92068,
+  "sha256": "5a728c57dc51211d456d75c3d0e89db9ac4b0c806c618527c35646613b956293",
+  "boundary_nodes": 0,
+  "boundaries": [],
+  "boundary_groups": []
+}

@@ -1,0 +1,169 @@
+# =============================================================================
+# 合并版参数表模板（params.template.yaml，CLI 直接使用的兜底模板）
+# =============================================================================
+# 内容 = nTop 部分（params.ntop.template.yaml）+ 顶层 fluent: 部分
+#        （params.fluent.template.yaml）。AutoSim 软件里一般不需要本文件，
+#        软件会把上面两份表自动合并。改参数时建议改那两份模板。
+# 说明见 README §4（参数表）与 §10（AutoSim 软件）。
+# =============================================================================
+
+case_id: template
+# 案例名：只能包含字母/数字/下划线/短横（ASCII）。软件会按 nTop 文件名自动
+# 生成；手工改这里时，cases/<案例> 目录名要一起改。
+
+input:
+  # nTop 几何文件：只含隐式实体（implicit body）的 notebook。
+  # 相对路径相对 cases/<案例>/ 目录；软件会自动复制成 input/geom.ntop。
+  template: input/geom.ntop
+  # 网格+导出链模板 notebook：build 阶段把这条链嫁接到几何 notebook 上。
+  # 相对路径从本文件位置出发；一般不需要改。
+  chain_template: ../../templates/mesh_chain.ntop
+
+mesh:
+  # 体网格参数，单位 mm。size_mm 是最影响耗时的一个。
+  tolerance_mm: 0.05     # 几何清理容差
+  min_mm: 0.01           # 最小尺寸；不要大于 0.15 × size_mm，否则增长会被限制
+  min_edge_mm: 0.01      # 最小边约束（表面重划时用）
+  size_mm: 0.05          # 全局网格尺寸；0.05 约 291 万流体单元、ntop_run 约 9 分钟
+  growth: 1.5            # 尺寸增长率（越大过渡越快、单元越少）
+  remesh_edge_mm: 0.2    # 表面重划的边尺寸
+  remesh_growth: 1.2     # 表面重划的增长率
+  volume_edge_mm: 0.2    # 体网格的边尺寸
+  volume_growth: 1.2     # 体网格的增长率
+  # 提示：体积网格质量主要受表面网格控制；网格太粗时可先减小 remesh_edge_mm。
+
+export:
+  # 导出设置（export_bv 阶段）
+  dir: auto              # auto = 写入本案例 03_mesh/；也可填绝对路径
+  output_node: 356       # 主评估/导出节点（流体）
+  output_nodes: [356, 397]   # 导出节点列表：流体、固体
+  bodies:
+    # nTop notebook 里的隐式实体名，必须与 notebook 完全一致
+    fluid: Flow-domain
+    solid: Cold-Plate
+  # 边界条件默认留空：由审阅时人工在 nTop 里画（推荐，适配任意几何）。
+  # 流程：ntop_run 完成 → review_geom 暂停并打开 nTop + 审查窗（导出出口地址已显示，
+  #   就是 03_mesh 下的两个 .msh，且已写进导出块）→ 在 FE Mesh 上画 CFD Boundary 块
+  #   （块名可自由命名，不必与下面 fluent.zones 一致）→ 接到对应 export_cfd_mesh 块的
+  #   boundary 列表 → 直接在 nTop 里计算这两个导出节点（.msh 会刷新；无需 Ctrl+S，
+  #   保存反而会让 nTop 丢掉网格缓存）→ 回审查窗点「确认继续」（先按类型校验 .msh 的
+  #   zone 表：入口=velocity-inlet、出口=pressure-outlet、加热面=名字含 heat/hot/加热）
+  #   → 程序只读 .msh 并自动进入 Fluent。入口/出口个数不限，几何变了也不用改本文件。
+  # 设为 true 时：build 阶段用模板 notebook 的 CFD Boundary 盒子自动注入，只适合
+  #   9×9×1 模板几何；几何不同或网格太粗会报
+  #   "No mesh Faces were found within the given tolerance"。
+  inject_boundaries: false
+  # 手动导出（默认 true）：边界和导出都由你在 nTop 里完成（见上）；export_bv 只读
+  #   .msh 校验 zone 表并记录导出结果，不调用 nTop，所以不会重算整条网格链。
+  # 设为 false 时：审阅后由程序 export_bv 自动重新导出；若你在 nTop 里保存过 notebook，
+  #   nTop 的 -s 网格缓存会失效，导出要重算网格链（8 线程约 8 分钟）。
+  manual_export: true
+
+ui:
+  dir_labels: en         # en：02_ntop / 03_mesh…；zh：02_nTop 等中文目录名
+  mode: dialog           # dialog：弹 Tk 审阅窗；console：终端确认；auto：自动通过（无人值守）
+  progress_window: true  # 是否显示 ntop_run 的进度小窗
+  open_ntop: true        # 审阅时自动打开 nTop GUI
+  topmost: true          # 审阅窗置顶
+  operator_name: operator  # 审阅人签名（写进审批记录）
+  stale_after_h: 72      # 审批有效期（小时）；超时需重新审阅
+
+run:
+  timeout_s: 14400       # 单次 nTop 调用超时（秒）；大网格可加大
+
+fluent:
+  # ---- 启动 ---------------------------------------------------------------
+  exe: "d:/Program Files/ANSYS Inc/v252/fluent/ntbin/win64/fluent.exe"
+  # Fluent 可执行文件路径；换版本时改这里
+  version: "25.2"
+  gui: true
+  # true：求解阶段弹出 Fluent GUI，能看到收敛曲线；false：无界面运行（-g）
+  threads: 32
+  # 请求的进程数。注意启动参数必须写成 -t8（紧贴数字）；写成 -t 8 只会用 1 核。
+  # 本机 license 提示 4-way，但 -t8 实测可跑 8 进程，32 未验证。
+
+  # ---- 维度 / 精度 / 单位 -------------------------------------------------
+  dimension: 3d            # 3d | 2d
+  precision: double        # single | double（双精度）
+  mesh_units: mm           # nTop 导出的 VKI .msh 坐标单位（内部会 ×0.001 转成 m）
+  temperature_units: C     # C | K；C 时全部输入/显示/报告都用摄氏度
+
+  # ---- 模型 ---------------------------------------------------------------
+  energy: on               # on：开启能量方程（共轭传热 CHT 必须开启）
+  viscous: laminar         # laminar：层流；k-omega-sst：湍流
+
+  # ---- 材料 ---------------------------------------------------------------
+  # 只写 name 时使用 Fluent 材料数据库的默认属性；写了属性则覆盖数据库值。
+  materials:
+    fluid:
+      name: pg25
+      density_kg_m3: 1024.0
+      cp_j_kg_k: 3960.0
+      thermal_conductivity_w_m_k: 0.478
+      viscosity_kg_m_s: 2.75e-3
+      # 若改用去离子水：name 填 water，并把上面 4 行属性删掉（走数据库默认）。
+    solid:
+      name: copper
+      # 铜采用 Fluent 数据库默认值（密度 8978、cp 381、导热 387.6），不用写属性。
+
+  # ---- 边界条件 -----------------------------------------------------------
+  boundaries:
+    inlet:                       # 入口（速度入口）；个数/名字随几何变化
+      zones: [inlet]             # 示例；实际入口按 velocity-inlet 类型自动识别
+      flow_l_min: 2.5            # 体积流量（L/min），会均分到所有入口；按入口面积换算成 m/s
+      t_in_c: 40.0               # 入口水温；temperature_units=C 时填摄氏度
+    outlets:                     # 出口（压力出口）；个数/名字随几何变化
+      zones: [outlet1, outlet2, outlet3, outlet4]  # 示例；按 pressure-outlet 类型自动识别
+      gauge_pressure_pa: 0.0     # 表压（Pa）
+      prevent_reverse_flow: true # 防止回流（即“prenvent flow：开启”）
+      backflow_t_c: 40.0         # 回流温度
+    fluid_wall:                  # 流体侧外壁（不参与入口/出口判定）
+      zones: [fluid-wall]
+      thermal: coupled           # coupled：壁面热耦合；via-system-coupling：系统耦合
+    solid_wall:                  # 固体侧外壁（不参与入口/出口判定）
+      zones: [solid-wall]
+      thermal: coupled
+    heat_face:                   # 加热面（在固体侧，可缺省）
+      zone: heat                 # 找不到时再按名字含 heat/hot/加热 的 wall 自动识别
+      heat_flux_w_m2: 2000000.0  # 热流密度（W/m²）；总功率 = 热流密度 × 面积
+
+  # ---- 流固交界面 ---------------------------------------------------------
+  interface:
+    auto_create: true   # 自动把重合的 fluid-wall / solid-wall 配成 mesh interface
+    coupled: true       # 交界面热耦合：Fluent 自动生成 coupled wall + shadow
+    # 说明：CHT 靠这个自动生成的 coupled wall 传热，TUI 里没有单独的
+    #       “Coupled Wall” 勾选项（GUI 才有），所以这里用 auto_create+coupled。
+
+  # ---- 求解器 -------------------------------------------------------------
+  solver:
+    scheme: coupled               # coupled（耦合式）| simple
+    iterations: 150               # 运行步数（求解迭代步数），默认 150
+    residual_convergence: 1.0e-6  # 残差收敛标准（连续方程、速度、能量都用这个值）
+    init: hybrid                  # 初始化方式：hybrid | standard
+
+  # ---- 报告文件 / 曲线（GUI 里的收敛曲线） --------------------------------
+  reports:
+    show_in_gui: true   # 求解时在 Fluent GUI 里显示曲线
+    definitions:
+      # 每个 definition 生成一条曲线 + 一个 .out 报告文件（文件名 = name.out）
+      - name: inlet_pressure
+        kind: surface                # surface：面报告
+        field: static-pressure       # 场：static-pressure | velocity-magnitude | temperature
+        zones: [inlet]               # 统计哪些面
+        average: area-weighted-average  # 平均方式：面积加权平均
+      - name: outlet_velocity
+        kind: surface
+        field: velocity-magnitude
+        zones: [outlet1, outlet2, outlet3, outlet4]
+        average: area-weighted-average
+      - name: heat_face_temperature
+        kind: surface
+        field: temperature
+        zones: [heat]
+        average: area-weighted-average
+    residual_plot: true  # 第 4 条曲线：残差曲线
+
+  # ---- 上限 ---------------------------------------------------------------
+  limits:
+    max_iterations: 2000  # 最多允许的运行步数（iterations 不能超过它）
+    timeout_s: 14400      # 单次 Fluent 调用的最长等待时间（秒）

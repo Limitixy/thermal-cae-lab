@@ -1,0 +1,9 @@
+{"ts": "2026-12-01T10:19:20", "stage": "intake", "msg": "stage start", "uses": "stages.intake"}
+{"ts": "2026-12-01T10:19:20", "stage": "intake", "msg": "template ok", "template": "D:\\auto-sim\\selftest\\smoke\\input\\geom.ntop", "sha256": "310db3ecf4de01685978c778f28ec9896498d2906f25b8ca2c77ff370d17306e"}
+{"ts": "2026-12-01T10:19:20", "stage": "intake", "msg": "stage end", "status": "done", "seconds": 0.0}
+{"ts": "2026-12-01T10:19:20", "stage": "build", "msg": "stage start", "uses": "stages.build"}
+{"ts": "2026-12-01T10:19:20", "stage": "build", "msg": "splicing bodies-only notebook", "template": "D:\\auto-sim\\selftest\\smoke\\input\\geom.ntop", "chain": "D:\\auto-sim\\templates\\mesh_chain.ntop"}
+{"ts": "2026-12-01T10:19:20", "stage": "build", "msg": "splice ok", "nodes": 136, "imported": 50, "bindings": [["fluid", "Flow-domain"], ["solid", "Cold-Plate"]]}
+{"ts": "2026-12-01T10:19:20", "stage": "build", "msg": "export names", "fluid": "geom-fluidmesh.msh", "solid": "geom-solidmesh.msh"}
+{"ts": "2026-12-01T10:19:43", "stage": "build", "msg": "load check", "exit": 1, "loaded": true, "seconds": 1.9}
+{"ts": "2026-12-01T10:19:43", "stage": "build", "msg": "stage end", "status": "done", "seconds": 23.0}

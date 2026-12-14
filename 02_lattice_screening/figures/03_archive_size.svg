@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="396" viewBox="0 0 980 396">
+<style>text{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:13px;fill:#243044}.t{font-size:16px;font-weight:600;fill:#1F3864}.s{font-size:11px;fill:#8A94A6}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text class="t" x="20" y="26">晶胞归档：原始体积 vs 压缩后（GB）</text>
+<text x="20" y="64">36×29 mm 冷板生成 run6</text>
+<rect x="200" y="50" width="760.0" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="64" width="259.9" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="965.0" y="60">14.0</text>
+<text class="s" x="464.9" y="74">4.8</text>
+<text x="20" y="98">10 mm 陀螺导出几何</text>
+<rect x="200" y="84" width="723.0" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="98" width="181.5" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="928.0" y="94">13.3</text>
+<text class="s" x="386.5" y="108">3.3</text>
+<text x="20" y="132">已完成工况的求解网格</text>
+<rect x="200" y="118" width="578.0" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="132" width="0.0" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="783.0" y="128">10.6</text>
+<text class="s" x="205.0" y="142">0.0</text>
+<text x="20" y="166">NURBS 冷板 STEP</text>
+<rect x="200" y="152" width="389.3" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="166" width="83.4" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="594.3" y="162">7.2</text>
+<text class="s" x="288.4" y="176">1.5</text>
+<text x="20" y="200">36×29 mm 冷板生成 run5</text>
+<rect x="200" y="186" width="324.8" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="200" width="87.7" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="529.8" y="196">6.0</text>
+<text class="s" x="292.7" y="210">1.6</text>
+<text x="20" y="234">10 mm 阵列晶胞 STL</text>
+<rect x="200" y="220" width="221.2" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="234" width="96.9" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="426.2" y="230">4.1</text>
+<text class="s" x="301.9" y="244">1.8</text>
+<text x="20" y="268">更早的陀螺和金刚石 STL</text>
+<rect x="200" y="254" width="153.5" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="268" width="55.7" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="358.5" y="264">2.8</text>
+<text class="s" x="260.7" y="278">1.0</text>
+<text x="20" y="302">36×29 mm 冷板生成 run4</text>
+<rect x="200" y="288" width="111.9" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="302" width="49.6" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="316.9" y="298">2.1</text>
+<text class="s" x="254.6" y="312">0.9</text>
+<text x="20" y="336">3 mm FoM 晶胞 STL</text>
+<rect x="200" y="322" width="56.2" height="12" rx="2" fill="#C9D6EA"/>
+<rect x="200" y="336" width="15.4" height="12" rx="2" fill="#2E74B5"/>
+<text class="s" x="261.2" y="332">1.0</text>
+<text class="s" x="220.4" y="346">0.3</text>
+<rect x="200" y="366" width="10" height="10" fill="#C9D6EA"/>
+<text class="s" x="216" y="375">原始</text>
+<rect x="270" y="366" width="10" height="10" fill="#2E74B5"/>
+<text class="s" x="286" y="375">压缩后（0 表示按目录删除，网格可重做）</text>
+</svg>

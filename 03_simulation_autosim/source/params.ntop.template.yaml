@@ -1,0 +1,82 @@
+# =============================================================================
+# nTop 参数表模板（AutoSim 软件的第一个输入表）
+# =============================================================================
+# 用途：控制 nTop 半程的 6 个阶段 —— intake / build / ntop_run / screen /
+#       review_geom / export_bv（网格 → 人工审阅 → 按边界分组导出）。
+# 用法：在 AutoSim 窗口里把本文件选为「nTop 参数表」；Fluent 半程由另一份
+#       params.fluent.template.yaml 提供，启动前软件会把两份表合并成
+#       cases/<案例>/case.yaml。
+# 注意：
+#   1) 键名（冒号左边的英文）不要改，只改冒号右边的值；
+#   2) 几何/网格尺寸单位都是 mm；
+#   3) 行内 # 之后是注释，可删可改；[a, b] 是行内列表，逗号分隔；
+#   4) 不确定的参数保持默认；新用户先用粗网格（如 size_mm: 0.2）跑通再加密；
+#   5) 输入 notebook 一律为 bodies-only（只有隐式实体，几何定义在 notebook 自身），
+#      网格/导出链由 templates/mesh_chain.ntop 拼入；本表没有 geometry 段。
+#   6) 晶胞（lattice / cell）也定义在输入 notebook 内：本表没有 cell 段，build 不会
+#      改写 notebook 的晶胞参数（旧表里若留着 cell: 会被忽略并给出提示）。
+# =============================================================================
+
+case_id: template
+# 案例名：只能包含字母/数字/下划线/短横（ASCII）。软件会按 nTop 文件名自动
+# 生成；手工改这里时，cases/<案例> 目录名要一起改。
+
+input:
+  # nTop 几何文件：只含隐式实体（implicit body）的 notebook。
+  # 相对路径相对 cases/<案例>/ 目录；软件会自动复制成 input/geom.ntop。
+  template: input/geom.ntop
+  # 网格+导出链模板 notebook：build 阶段把这条链嫁接到几何 notebook 上。
+  # 相对路径从本文件位置出发；一般不需要改。
+  chain_template: ../../templates/mesh_chain.ntop
+
+mesh:
+  # 体网格参数，单位 mm。size_mm 是最影响耗时的一个。
+  tolerance_mm: 0.05     # 几何清理容差
+  min_mm: 0.01           # 最小尺寸；不要大于 0.15 × size_mm，否则增长会被限制
+  min_edge_mm: 0.01      # 最小边约束（表面重划时用）
+  size_mm: 0.05          # 全局网格尺寸；0.05 约 291 万流体单元、ntop_run 约 9 分钟
+  growth: 1.5            # 尺寸增长率（越大过渡越快、单元越少）
+  remesh_edge_mm: 0.2    # 表面重划的边尺寸
+  remesh_growth: 1.2     # 表面重划的增长率
+  volume_edge_mm: 0.2    # 体网格的边尺寸
+  volume_growth: 1.2     # 体网格的增长率
+  # 提示：体积网格质量主要受表面网格控制；网格太粗时可先减小 remesh_edge_mm。
+
+export:
+  # 导出设置（export_bv 阶段）
+  dir: auto              # auto = 写入本案例 03_mesh/；也可填绝对路径
+  output_node: 356       # 主评估/导出节点（流体）
+  output_nodes: [356, 397]   # 导出节点列表：流体、固体
+  bodies:
+    # nTop notebook 里的隐式实体名，必须与 notebook 完全一致
+    fluid: Flow-domain
+    solid: Cold-Plate
+  # 边界条件默认留空：由审阅时人工在 nTop 里画（推荐，适配任意几何）。
+  # 流程：ntop_run 完成 → review_geom 暂停并打开 nTop + 审查窗（导出出口地址已显示，
+  #   就是 03_mesh 下的两个 .msh，且已写进导出块）→ 在 FE Mesh 上画 CFD Boundary 块
+  #   （块名 = Fluent zone 名，如 inlet / outlet1..4 / fluid-wall / solid-wall / heat，
+  #   可自定义，但要与 Fluent 参数表的 zones 一致）→ 接到对应 export_cfd_mesh 块的
+  #   boundary 列表 → 直接在 nTop 里计算这两个导出节点（.msh 会刷新；无需 Ctrl+S，
+  #   保存反而会让 nTop 丢掉网格缓存）→ 回审查窗点「确认继续」（先校验 .msh 的 zone 表）
+  #   → 程序只读 .msh 并自动进入 Fluent。
+  # 设为 true 时：build 阶段用模板 notebook 的 CFD Boundary 盒子自动注入，只适合
+  #   9×9×1 模板几何；几何不同或网格太粗会报
+  #   "No mesh Faces were found within the given tolerance"。
+  inject_boundaries: false
+  # 手动导出（默认 true）：边界和导出都由你在 nTop 里完成（见上）；export_bv 只读
+  #   .msh 校验 zone 表并记录导出结果，不调用 nTop，所以不会重算整条网格链。
+  # 设为 false 时：审阅后由程序 export_bv 自动重新导出；若你在 nTop 里保存过 notebook，
+  #   nTop 的 -s 网格缓存会失效，导出要重算网格链（8 线程约 8 分钟）。
+  manual_export: true
+
+ui:
+  dir_labels: en         # en：02_ntop / 03_mesh…；zh：02_nTop 等中文目录名
+  mode: dialog           # dialog：弹 Tk 审阅窗；console：终端确认；auto：自动通过（无人值守）
+  progress_window: true  # 是否显示 ntop_run 的进度小窗
+  open_ntop: true        # 审阅时自动打开 nTop GUI
+  topmost: true          # 审阅窗置顶
+  operator_name: operator  # 审阅人签名（写进审批记录）
+  stale_after_h: 72      # 审批有效期（小时）；超时需重新审阅
+
+run:
+  timeout_s: 14400       # 单次 nTop 调用超时（秒）；大网格可加大
