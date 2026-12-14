@@ -26,7 +26,6 @@
 | `03_simulation_autosim/` | Full AutoSim source + portable release | 59 |
 | `04_pressure_fea/` | 5 MPa linear-elastic check | 4 |
 | `05_ai_workflow/` | Multi-LLM orchestration and stats | 2 |
-| `06_brand_content/` | Company site, 2-min film, WeChat account | 1 |
 | `skills/` | Three reusable verification skills | 4 |
 | `notes/` | Engineering lessons | 1 |
 

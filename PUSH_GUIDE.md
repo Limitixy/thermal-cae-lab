@@ -42,7 +42,7 @@ Measured here: `api.github.com` over HTTPS is fine, but `git push` to `github.co
 ## Pre-publish checklist
 
 - [ ] Root README tables and images render on GitHub.
-- [ ] `03_simulation_autosim/release/AutoSim-1.1.0-portable.zip` downloads (12.15 MB).
+- [ ] `03_simulation_autosim/release/AutoSim-1.1.0-portable.zip` downloads (12.72 MB).
 - [ ] `python 01_thermal_topology/topopt/simP_heat.py` runs from a clean clone.
 - [ ] CI badge is green on `main`.
 - [ ] No personal data: no phone, no real name, no email, no school, no employer.
