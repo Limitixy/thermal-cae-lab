@@ -33,7 +33,7 @@ Everything here is either runnable or directly reusable. Nothing here contains c
 
 | Directory | What you get | Runtime |
 |---|---|---|
-| [`01_thermal_topology/`](01_thermal_topology/) | SIMP + OC heat-sink optimizer (80×40 Q4 elements, 80 iterations), density filter and adjoint sensitivity | ~50 s |
+| [`01_thermal_topology/`](01_thermal_topology/) | SIMP + OC heat-sink optimizer (80×40 Q4 elements, 100 iterations), density filter and adjoint sensitivity | <1 min |
 | [`02_lattice_screening/`](02_lattice_screening/) | Gyroid/diamond SDF generator, porosity + area/volume metrics, mid-plane slice comparison | ~2 s |
 | [`03_simulation_autosim/`](03_simulation_autosim/) | Full AutoSim source (56 files, 7.6k lines) + `release/AutoSim-1.1.0-portable.zip` | GUI starts without nTop/Fluent |
 | [`04_pressure_fea/`](04_pressure_fea/) | 5 MPa internal-pressure linear-elastic check: stress, displacement, fillet detail | figures |
@@ -60,11 +60,11 @@ Both scripts are self-contained, deterministic, and run on CPU.
 
 | Case | Setting | Result |
 |---|---|---|
-| 2D heat-sink topology | 3200 Q4 elements, 40 % volume fraction, 80 OC iterations | compliance **4.266e8 → 1.205e8 (−71.8 %)** |
+| 2D heat-sink topology | 3200 Q4 elements, 40 % volume fraction, 100 OC iterations | compliance **4.266e8 → 1.333e8 (−68.8 %)** |
 | Gyroid lattice | 1 unit cell, 96³ samples, threshold for 50 % porosity | porosity **0.500**, area/volume **1.168** |
 | Diamond lattice | same sampling | porosity **0.500**, area/volume **1.181** |
 
-The optimizer uses SIMP interpolation, a sensitivity filter with radius 2.5 elements, and an optimality-criteria update. The production pipeline adds MMA, a p-norm objective and 3D geometry; this file keeps only what fits on one screen.
+The optimizer uses SIMP interpolation, a density filter with radius 4 elements, and an optimality-criteria update. The production pipeline adds MMA, a p-norm objective and 3D geometry; this file keeps only what fits on one screen.
 
 ## Repository layout
 

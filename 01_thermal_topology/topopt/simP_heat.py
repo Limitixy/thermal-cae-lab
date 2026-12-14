@@ -7,7 +7,7 @@ Why this exists
 The real project optimises a 3D cold plate with nTop + Fluent. This file keeps
 the *logic* and drops the cost: a 2D square domain, uniform volumetric heat
 source, cold left/right edges, minimise thermal compliance under a volume
-constraint. 3200 Q4 elements, about thirty seconds, one PNG.
+constraint. 3200 Q4 elements, under a minute, one PNG.
 
 Run:  python simP_heat.py
 Deps: numpy, pillow
@@ -18,8 +18,8 @@ from PIL import Image
 NELX, NELY = 80, 40           # 3200 elements
 VOL_FRAC = 0.40
 PENAL = 3.0
-RMIN = 2.5                    # filter radius in elements
-ITER = 80
+RMIN = 4.0                    # filter radius in elements
+ITER = 100
 
 def element_matrix(h=1.0):
     """Q4 Laplace element matrix for a unit square."""
