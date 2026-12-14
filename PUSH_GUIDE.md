@@ -7,7 +7,7 @@
 
 | Repo | URL | Visibility | Purpose |
 |---|---|---|---|
-| Public showcase | <https://github.com/Limitixy/thermal-cae-lab> | Public | What a reviewer sees: methods, figures, runnable demos, AutoSim source + portable build |
+| Public showcase | <https://github.com/Limitixy/thermal-cae-lab> | Public | What a reviewer sees: methods, figures, runnable demos, AutoSim source; portable build on Releases |
 | Private archive | <https://github.com/Limitixy/vino-archive> | Private | Raw sources, parameters, analyses, job-search material |
 
 ## Routine update (30 seconds)
@@ -42,7 +42,7 @@ Measured here: `api.github.com` over HTTPS is fine, but `git push` to `github.co
 ## Pre-publish checklist
 
 - [ ] Root README tables and images render on GitHub.
-- [ ] `03_simulation_autosim/release/AutoSim-1.1.0-portable.zip` downloads (12.72 MB).
+- [ ] Release `v1.1.0` asset `AutoSim-1.1.0-portable.zip` downloads (11.2 MB, sha256 `a6b53a9ce317e1fb…`).
 - [ ] `python 01_thermal_topology/topopt/simP_heat.py` runs from a clean clone.
 - [ ] CI badge is green on `main`.
 - [ ] No personal data: no phone, no real name, no email, no school, no employer.

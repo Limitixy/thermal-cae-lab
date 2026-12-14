@@ -23,7 +23,7 @@ Designing a copper cold plate for a 700 W-class chip means iterating geometry, m
 
 - a **2D SIMP + optimality-criteria topology optimizer** you can read in one sitting (density filter, adjoint sensitivity, volume constraint);
 - a **TPMS lattice generator** (gyroid / diamond via SDF) with mid-plane visualization and porosity control;
-- the **complete source of AutoSim**, a 9-stage nTop → Fluent automation pipeline, plus a prebuilt Windows portable build;
+- the **complete source of AutoSim**, a 9-stage nTop → Fluent automation pipeline, plus a prebuilt Windows portable build on [Releases](https://github.com/Limitixy/thermal-cae-lab/releases/tag/v1.1.0);
 - **verification checklists** (geometry gates, numerical gates) distilled from production runs;
 - a **5 MPa pressure-check** example with method notes and result figures.
 
@@ -35,7 +35,7 @@ Everything here is either runnable or directly reusable. Nothing here contains c
 |---|---|---|
 | [`01_thermal_topology/`](01_thermal_topology/) | SIMP + OC heat-sink optimizer (80×40 Q4 elements, 100 iterations), density filter and adjoint sensitivity | <1 min |
 | [`02_lattice_screening/`](02_lattice_screening/) | Gyroid/diamond SDF generator, porosity + area/volume metrics, mid-plane slice comparison | ~2 s |
-| [`03_simulation_autosim/`](03_simulation_autosim/) | Full AutoSim source (56 files, 7.6k lines) + `release/AutoSim-1.1.0-portable.zip` | GUI starts without nTop/Fluent |
+| [`03_simulation_autosim/`](03_simulation_autosim/) | Full AutoSim source (56 files, 7.6k lines); Windows build on [Releases](https://github.com/Limitixy/thermal-cae-lab/releases/tag/v1.1.0) | GUI starts without nTop/Fluent |
 | [`04_pressure_fea/`](04_pressure_fea/) | 5 MPa internal-pressure linear-elastic check: stress, displacement, fillet detail | figures |
 | [`05_ai_workflow/`](05_ai_workflow/) | Multi-LLM orchestration notes, session statistics, reusable verification skills | docs |
 | [`notes/`](notes/) | Engineering lessons: why geometry gates come before meshing, printability constraints | docs |
@@ -72,7 +72,7 @@ The optimizer uses SIMP interpolation, a density filter with radius 4 elements, 
 thermal-cae-lab/
 ├── 01_thermal_topology/     # topology optimizer + figures + method notes
 ├── 02_lattice_screening/    # TPMS SDF generator + comparison figure
-├── 03_simulation_autosim/   # AutoSim source (56 files) + portable release
+├── 03_simulation_autosim/   # AutoSim source (56 files); build on Releases
 ├── 04_pressure_fea/         # 5 MPa pressure check: figures + method
 ├── 05_ai_workflow/          # LLM orchestration + reusable skills
 ├── notes/                   # engineering lessons

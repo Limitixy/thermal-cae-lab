@@ -23,7 +23,7 @@
 |---|---|---|
 | `01_thermal_topology/` | SIMP + OC optimizer, method notes, review figures | 8 |
 | `02_lattice_screening/` | TPMS SDF generator, screening logic, figures | 5 |
-| `03_simulation_autosim/` | Full AutoSim source + portable release | 59 |
+| `03_simulation_autosim/` | Full AutoSim source; portable build on Releases | 56 |
 | `04_pressure_fea/` | 5 MPa linear-elastic check | 4 |
 | `05_ai_workflow/` | Multi-LLM orchestration and stats | 2 |
 | `skills/` | Three reusable verification skills | 4 |

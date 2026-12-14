@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | Cold-plate / local-heat-source topology optimization method + review figures | `01_thermal_topology/` | README + figures + runnable 2D demo |
 | 2 | TPMS lattice screening method + comparison figure | `02_lattice_screening/` | README + figure + runnable SDF demo |
-| 3 | AutoSim: 9-stage nTop → Fluent automation pipeline | `03_simulation_autosim/` | full source (56 files) + portable build |
+| 3 | AutoSim: 9-stage nTop → Fluent automation pipeline | `03_simulation_autosim/` | full source (56 files); portable build on Releases |
 | 4 | 5 MPa internal-pressure check | `04_pressure_fea/` | method notes + 3 result figures |
 | 5 | Multi-LLM workflow and session statistics | `05_ai_workflow/` | notes + chart |
 | 6 | Reusable verification skills | `skills/` | instruction templates |
@@ -21,7 +21,7 @@
 | Production 3D cold-plate project (CAD, meshes, 200+ iteration artifacts) | ~93 GB | Proprietary geometry; Git is the wrong store; contains customer context |
 | Production mesh archives and solver scratch | ~27 GB | Same; no reusable method beyond what is documented |
 | Customer lattice geometry (hundreds of STLs) | ~14 GB | Customer-owned geometry; only the method is published |
-| AutoSim installer `.exe` | 12.7 MB | Unsigned binary triggers AV warnings; portable zip is provided instead |
+| AutoSim installer `.exe` | 11.2 MB | Unsigned binary triggers AV warnings; the portable zip ships as a GitHub Release asset, not in git |
 | Customer pressure-check report (DOCX/PDF) | 1.3 MB | Contains customer part numbers |
 | AI session logs | 66 MB | Paths, parameters and trial-and-error; not a method |
 

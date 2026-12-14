@@ -13,7 +13,7 @@
 | 网格与求解 | Fluent 2025 R2 TUI / Journal，体网格、边界层、CHT |
 | 编排 | Python 九阶段状态机、断点续跑、内存守护、多任务并行 |
 | 服务 | REST 8765、状态查询、任务提交、结果归档 |
-| 打包 | PyInstaller one-dir + C# 引导器，12.7 MB 便携包 |
+| 打包 | PyInstaller one-dir + C# 引导器，11.2 MB 便携包（Release 资产） |
 | 校验 | 12 条几何门 + 12 条数值门，人工卡点只有一处 |
 
 ## 图
@@ -41,16 +41,16 @@
 | 源码 | 58 文件 / 841,842 B / 23 个 `.py` / 7,640 行 |
 | 核心文件 | `core/stages.py` 1,290 行、`app/gui.py` 1,065 行 |
 | 单次 nTop 重建 | 540 s（打包版冒烟测试 6 s） |
-| 便携包 | `release/AutoSim-1.1.0-portable.zip` 12.7 MB |
+| 便携包 | [Releases · v1.1.0](https://github.com/Limitixy/thermal-cae-lab/releases/download/v1.1.0/AutoSim-1.1.0-portable.zip) 11.2 MB（不入 git） |
 | 服务 | REST `127.0.0.1:8765`，8 个端点，可选 token |
 | 续跑 | `06_result/state.json` 状态机：done / skipped / pending / failed / blocked |
 
 ## 怎么跑
 
-1. 下载 `release/AutoSim-1.1.0-portable.zip`，解压到**不含中文和空格**的路径。
+1. 从 [Releases · v1.1.0](https://github.com/Limitixy/thermal-cae-lab/releases/download/v1.1.0/AutoSim-1.1.0-portable.zip) 下载 `AutoSim-1.1.0-portable.zip`，解压到**不含中文和空格**的路径。
 2. 双击 `AutoSim.exe`：GUI 可独立启动，看阶段、看状态、跑冒烟测试（不需要 nTop/Fluent）。
 3. 要跑完整流水线，需要本机装有 **nTopology 6.1.2** 与 **Fluent 2025 R2**，并在 `configs/` 里把路径改成你的安装位置。
-4. 校验包完整性：`release/SHA256SUMS.txt`。
+4. 校验包完整性：对照 `release/SHA256SUMS.txt` 与 Release 页 `sha256`。
 5. 命令行：`AutoSim.exe --from fluent_mesh --case cases\demo.yaml`。
 
 > 便携包里的 exe 未做代码签名，Windows 可能提示「未知发布者」；不放心就用源码跑（`python -m app.main`）。
@@ -81,8 +81,7 @@ source/
 03_simulation_autosim/
 ├── README.md
 ├── figures/01_pipeline.png
-├── release/
-│   ├── AutoSim-1.1.0-portable.zip
+├── release/          # 构建产物不随仓库走，见 Releases
 │   └── SHA256SUMS.txt
 └── source/               # 58 文件，完整可读
 ```
