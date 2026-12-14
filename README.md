@@ -10,6 +10,11 @@ No license-locked software is required to run the demos. Clone, `pip install -r 
 
 [中文说明](README.zh-CN.md) · [Index](INDEX.md) · [What is *not* here](INVENTORY.md)
 
+<p align="center">
+  <img src="01_thermal_topology/topopt/topopt_result.png" width="420" alt="2D topology-optimised heat sink">
+  <img src="03_simulation_autosim/figures/01_pipeline.png" width="420" alt="AutoSim 9-stage pipeline">
+</p>
+
 ---
 
 ## Why this repo
